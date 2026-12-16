@@ -123,7 +123,7 @@ Chỉ mở PR khi cả hai lệnh trên pass ở local.
 ### 4.3 Review chéo (bắt buộc)
 
 - Mọi PR cần **tối thiểu 1 approving review** từ thành viên còn lại trước khi merge.
-- Reviewer kiểm tra: đúng phạm vi issue, không lộ bí mật, test đi kèm, UI nhất quán với `DESIGN.md`, không phá vỡ luồng vai trò khác.
+- Reviewer kiểm tra: đúng phạm vi issue, không lộ bí mật, test đi kèm, UI nhất quán với `docs/reference/DESIGN.md`, không phá vỡ luồng vai trò khác.
 - Tác giả phản hồi mọi comment (sửa hoặc giải thích), không tự resolve thay reviewer.
 - Không tự approve PR của chính mình.
 
@@ -150,11 +150,11 @@ git branch -d feat/12-application-wizard
 
 ## 5. Quy ước code
 
-- **Ngôn ngữ UI:** tiếng Việt, thuật ngữ hành chính chính xác (xem `PRODUCT.md`, `NGHIEP-VU.md`).
+- **Ngôn ngữ UI:** tiếng Việt, thuật ngữ hành chính chính xác (xem `docs/reference/PRODUCT.md`, `docs/reference/NGHIEP-VU.md`).
 - **Code & định danh:** tiếng Anh (`camelCase` cho biến/hàm, `PascalCase` cho component, `kebab-case` cho file/thư mục không phải component).
 - **Cấu trúc:** logic nghiệp vụ thuần đặt trong `src/domain/` kèm `*.test.js`; UI theo vai trò trong `src/features/<role-or-domain>/`; primitive dùng chung trong `src/components/ui/`.
 - **Không hard-code** dữ liệu demo ngoài `src/mock/seed/`; không đưa dữ liệu thật của sinh viên vào repo.
-- **Design tokens:** dùng biến trong `src/styles.css` / `DESIGN.md`, không thêm mã màu tuỳ ý.
+- **Design tokens:** dùng biến trong `src/styles.css` / `docs/reference/DESIGN.md`, không thêm mã màu tuỳ ý.
 - **Test:** mọi thay đổi trong `src/domain/` phải kèm test; sửa UI phải kiểm tra ít nhất một luồng end-to-end thủ công.
 
 ---

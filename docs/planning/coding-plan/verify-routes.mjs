@@ -21,9 +21,9 @@ async function renderToString(element) {
 import { createElement } from "react";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { buildSeedDb } from "../src/mock/seed/index.js";
+import { buildSeedDb } from "../../../src/mock/seed/index.js";
 const server = await createServer({
-  root: fileURLToPath(new URL("../", import.meta.url)),
+  root: fileURLToPath(new URL("../../../", import.meta.url)),
   server: { middlewareMode: true },
   appType: "custom",
 });

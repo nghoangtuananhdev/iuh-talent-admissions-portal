@@ -32,8 +32,8 @@ Nếu một chỉ dẫn trong plan mâu thuẫn với L1–L4 khi áp vào mã t
 ### 0.3 Lệnh dự án
 
 ```bash
-bash run.sh                      # dev server http://127.0.0.1:5173 (KSTN_PORT=5174 nếu bận cổng)
-bash TEST.sh                     # 4 bước: unit test → render trang chủ → render 110 route/vai trò → build 7 HTML
+bash scripts/run.sh                      # dev server http://127.0.0.1:5173 (KSTN_PORT=5174 nếu bận cổng)
+bash scripts/TEST.sh                     # 4 bước: unit test → render trang chủ → render 110 route/vai trò → build 7 HTML
 node --test "src/**/*.test.js"   # riêng unit test (baseline: 245 pass, 0 fail)
 ```
 
@@ -45,7 +45,7 @@ node --test "src/**/*.test.js"   # riêng unit test (baseline: 245 pass, 0 fail)
 
 ### 1.1 Sản phẩm
 
-**IUH Talent** — cổng tiếng Việt quản trị trọn vòng đời xét tuyển chương trình **Cử nhân tài năng (CNTN)** và **Kỹ sư tài năng (KSTN)** của Trường Đại học Công nghiệp TP.HCM (IUH). Hiện là **prototype frontend-only** (mock backend chạy trong trình duyệt, dữ liệu minh họa). Chi tiết: `PRODUCT.md`, `NGHIEP-VU.md`, `coding_plan/KSTN-PROTOTYPE-IMPLEMENTATION-PLAN.md`.
+**IUH Talent** — cổng tiếng Việt quản trị trọn vòng đời xét tuyển chương trình **Cử nhân tài năng (CNTN)** và **Kỹ sư tài năng (KSTN)** của Trường Đại học Công nghiệp TP.HCM (IUH). Hiện là **prototype frontend-only** (mock backend chạy trong trình duyệt, dữ liệu minh họa). Chi tiết: `PRODUCT.md`, `NGHIEP-VU.md`, `docs/planning/coding-plan/KSTN-PROTOTYPE-IMPLEMENTATION-PLAN.md`.
 
 Phân cấp học thuật: `Khoa → Ngành → Lớp`. Sáu vai trò (nhãn lấy từ `src/domain/constants.js › ROLE_LABEL`):
 
@@ -114,7 +114,7 @@ Shell workspace: `app/WorkspaceLayout.jsx` render `Sidebar` + `WorkspaceHeader` 
 
 | Bẫy | Nguồn | Hệ quả cho việc thiết kế |
 |---|---|---|
-| HTML SSR trang chủ **không được chứa chuỗi con `closed`** | `coding_plan/verify-render.mjs` | Cấm `data-state="closed"`, cấm class/tên biến xuất ra DOM có `closed`, cấm icon lucide có tên chứa `Closed` (ví dụ `DoorClosed` → class `lucide-door-closed`). Dùng `data-open="false"` nếu cần. |
+| HTML SSR trang chủ **không được chứa chuỗi con `closed`** | `docs/planning/coding-plan/verify-render.mjs` | Cấm `data-state="closed"`, cấm class/tên biến xuất ra DOM có `closed`, cấm icon lucide có tên chứa `Closed` (ví dụ `DoorClosed` → class `lucide-door-closed`). Dùng `data-open="false"` nếu cần. |
 | HTML SSR trang chủ phải chứa `Bảng điều khiển demo` và `DXT-2026-06`, không chứa `DXT-2026-07` | như trên | Giữ nút mở Demo luôn render (kể cả khi panel đóng); không ẩn mã đợt khỏi DOM; không đổi bộ lọc `status !== "draft"`. |
 | `App` phải render được phía server | `verify-render.mjs`, `verify-routes.mjs` | Không truy cập `window`/`document`/`localStorage`/`matchMedia` ở thân component hay cấp module — chỉ trong `useEffect`/handler. `import logo from "...svg"` thì được. |
 | Mỗi route/vai trò phải render > 1000 ký tự HTML | `verify-routes.mjs` (110 tổ hợp) | Không bọc trang trong component chỉ render sau `useEffect` (mounted-gate), không lazy thêm trang nào ngoài `OperationsPage` đang có. |
@@ -888,9 +888,9 @@ Mỗi phase: làm đúng phạm vi tệp → chạy 9.1 → soát "Nghiệm thu"
 
 | | |
 |---|---|
-| Việc | (1) `git status` sạch, tạo nhánh `ui/ultra-fable`. (2) `sha256sum assets/img/brand/*` khớp mục 4.1. (3) Chạy `bash TEST.sh` ghi nhận baseline: 245 test pass, "Render smoke: ĐẠT", "110 trang/vai trò thành công", build OK. (4) Thêm favicon vào 7 tệp HTML (4.3). (5) Chụp ảnh "trước" ở 1440×900 cho: `#/`, `#/dang-nhap`, dashboard của 6 vai trò, `#/app/apply/<id>` (SV), `#/app/reviews/<id>` (GV), `#/app/reports` — lưu ngoài repo để so sánh. |
+| Việc | (1) `git status` sạch, tạo nhánh `ui/ultra-fable`. (2) `sha256sum assets/img/brand/*` khớp mục 4.1. (3) Chạy `bash scripts/TEST.sh` ghi nhận baseline: 245 test pass, "Render smoke: ĐẠT", "110 trang/vai trò thành công", build OK. (4) Thêm favicon vào 7 tệp HTML (4.3). (5) Chụp ảnh "trước" ở 1440×900 cho: `#/`, `#/dang-nhap`, dashboard của 6 vai trò, `#/app/apply/<id>` (SV), `#/app/reviews/<id>` (GV), `#/app/reports` — lưu ngoài repo để so sánh. |
 | Tệp | 7 tệp `*.html` gốc; `assets/img/brand/*` (đã có, cần `git add`). |
-| Nghiệm thu | Tab trình duyệt hiện biểu tượng IUH; `bash TEST.sh` đạt. |
+| Nghiệm thu | Tab trình duyệt hiện biểu tượng IUH; `bash scripts/TEST.sh` đạt. |
 | Commit | `chore(ui): thêm logo IUH chính thức và favicon` |
 
 ### Phase 1 — Token & CSS nền
@@ -935,7 +935,7 @@ Mỗi phase: làm đúng phạm vi tệp → chạy 9.1 → soát "Nghiệm thu"
 |---|---|
 | Việc | Mục 7.1, 7.2, 7.11 (ResultPages), `PublicHeader`. Thêm prop `embedded` cho `AuthPage` và truyền ở `App.jsx › WorkspacePage`. |
 | Tệp | `src/features/public/{PublicHome,ResultPages}.jsx`, `src/features/auth/AuthPages.jsx`, `src/components/layout/PublicHeader.jsx`, `src/App.jsx` (1 prop). |
-| Nghiệm thu | Trang chủ: hero xanh phẳng, nút "Tra cứu kết quả" vàng, thanh lọc nổi đè hero, đợt xét tuyển dạng hàng có thanh tiến trình 5 đoạn. `node coding_plan/verify-render.mjs` đạt (đặc biệt: HTML không chứa `closed`). `node --test src/mock/architecture.test.js` đạt (không hex/`text-[..px]` trong `PublicHome.jsx`). Đăng nhập/đăng ký 3 bước/quên MK/đặt lại MK chạy đúng luồng; `returnTo` còn hoạt động; `#/app/doi-mat-khau` chỉ có **một** H1. |
+| Nghiệm thu | Trang chủ: hero xanh phẳng, nút "Tra cứu kết quả" vàng, thanh lọc nổi đè hero, đợt xét tuyển dạng hàng có thanh tiến trình 5 đoạn. `node docs/planning/coding-plan/verify-render.mjs` đạt (đặc biệt: HTML không chứa `closed`). `node --test src/mock/architecture.test.js` đạt (không hex/`text-[..px]` trong `PublicHome.jsx`). Đăng nhập/đăng ký 3 bước/quên MK/đặt lại MK chạy đúng luồng; `returnTo` còn hoạt động; `#/app/doi-mat-khau` chỉ có **một** H1. |
 | Commit | `feat(public): trang chủ dạng tiến trình, khung xác thực thương hiệu IUH` |
 
 ### Phase 6 — Dashboard & cổng sinh viên
@@ -953,7 +953,7 @@ Mỗi phase: làm đúng phạm vi tệp → chạy 9.1 → soát "Nghiệm thu"
 |---|---|
 | Việc | Mục 7.5, 7.6, 7.7, 7.8. |
 | Tệp | `src/features/{reviews/ReviewsPage,approvals/ApprovalsPage,rounds/RoundsPage,criteria/CriteriaPage}.jsx`, `src/components/domain-ui/{ApprovalStepper,AdmissionListTable,RoundMilestones,CriteriaTable,EvidenceViewer}.jsx`. |
-| Nghiệm thu | Màn duyệt: hai cột, khung minh chứng dính khi cuộn; xác minh từng tiêu chí, điều chỉnh có lý do, Đạt/Yêu cầu bổ sung/Không đạt/Mở lại chạy đúng. Phê duyệt 3 cấp hiển thị bằng `ProcessTrack`; chốt/duyệt/trả về/công bố chạy đúng. Chi tiết ĐXT có `RoundTrack` đủ nhãn. Chạy lại kịch bản trong `coding_plan/UAT-TEST-GUIDE.md` cho các vai trò GV, CNN, BLĐ khoa, PĐT. |
+| Nghiệm thu | Màn duyệt: hai cột, khung minh chứng dính khi cuộn; xác minh từng tiêu chí, điều chỉnh có lý do, Đạt/Yêu cầu bổ sung/Không đạt/Mở lại chạy đúng. Phê duyệt 3 cấp hiển thị bằng `ProcessTrack`; chốt/duyệt/trả về/công bố chạy đúng. Chi tiết ĐXT có `RoundTrack` đủ nhãn. Chạy lại kịch bản trong `docs/planning/coding-plan/UAT-TEST-GUIDE.md` cho các vai trò GV, CNN, BLĐ khoa, PĐT. |
 | Commit | `feat(review): màn duyệt hai khung, tiến trình phê duyệt ba cấp, chi tiết ĐXT` |
 
 ### Phase 8 — Danh mục, vận hành, thông báo, hồ sơ cá nhân, demo + hoàn thiện
@@ -972,7 +972,7 @@ Mỗi phase: làm đúng phạm vi tệp → chạy 9.1 → soát "Nghiệm thu"
 ### 9.1 Cổng tự động (chạy sau **mỗi** phase)
 
 ```bash
-bash TEST.sh
+bash scripts/TEST.sh
 ```
 
 Phải thấy đủ: `# pass 245` / `# fail 0` · `Render smoke: ĐẠT` · `Render route smoke: 110 trang/vai trò thành công` · build xong · `TẤT CẢ KIỂM TRA ĐÃ ĐẠT`. Nếu số test khác 245 vì có người thêm test nghiệp vụ → chấp nhận miễn `fail 0`. **Cấm** sửa tệp `*.test.js`, `verify-render.mjs`, `verify-routes.mjs` để cho qua.
@@ -995,11 +995,11 @@ Ghi chú: lệnh thứ 4 có `neutral-[0-9]` — token dự án là `neutral-fg|
 
 ### 9.3 Kiểm tra bảo toàn nội dung (cuối mỗi phase có sửa trang)
 
-So sánh chuỗi hiển thị trước/sau bằng SSR — chạy script tạm (đặt ngoài repo, không commit) dùng đúng cơ chế của `coding_plan/verify-routes.mjs`: render từng route/vai trò ở commit baseline và ở HEAD, bóc text (`html.replace(/<[^>]+>/g, " ")`, gộp khoảng trắng), tách token theo khoảng trắng, sắp xếp, so sánh **tập hợp** từ. Khác biệt được phép: (a) chuỗi `aria-label`/`placeholder` không nằm trong text node nên không ảnh hưởng; (b) nhãn "Tìm kiếm …" chuyển từ text node sang thuộc tính; (c) "Thông báo (n)" chuyển sang `aria-label` + số `n` trong huy hiệu; (d) hai dòng chữ của khung xác thực (chuỗi sẵn có, nay xuất hiện thêm ở trang auth); (e) nhãn bước hiện trong `ProcessTrack`/`RoundTrack` (lấy từ `ROUND_STATUSES`/`ROLE_LABEL`). Mọi khác biệt khác → coi là vi phạm L1, phải sửa.
+So sánh chuỗi hiển thị trước/sau bằng SSR — chạy script tạm (đặt ngoài repo, không commit) dùng đúng cơ chế của `docs/planning/coding-plan/verify-routes.mjs`: render từng route/vai trò ở commit baseline và ở HEAD, bóc text (`html.replace(/<[^>]+>/g, " ")`, gộp khoảng trắng), tách token theo khoảng trắng, sắp xếp, so sánh **tập hợp** từ. Khác biệt được phép: (a) chuỗi `aria-label`/`placeholder` không nằm trong text node nên không ảnh hưởng; (b) nhãn "Tìm kiếm …" chuyển từ text node sang thuộc tính; (c) "Thông báo (n)" chuyển sang `aria-label` + số `n` trong huy hiệu; (d) hai dòng chữ của khung xác thực (chuỗi sẵn có, nay xuất hiện thêm ở trang auth); (e) nhãn bước hiện trong `ProcessTrack`/`RoundTrack` (lấy từ `ROUND_STATUSES`/`ROLE_LABEL`). Mọi khác biệt khác → coi là vi phạm L1, phải sửa.
 
 ### 9.4 Kiểm tra bằng mắt trên trình duyệt (cuối Phase 3, 5, 6, 7, 8)
 
-Chạy `bash run.sh`; kiểm ở **1440×900, 1024×768, 390×844**. Với mỗi màn hình của phase:
+Chạy `bash scripts/run.sh`; kiểm ở **1440×900, 1024×768, 390×844**. Với mỗi màn hình của phase:
 
 - [ ] Không cuộn ngang toàn trang; không chữ bị cắt/tràn; tiêu đề dài tự xuống dòng cân.
 - [ ] Bảng ≥ 640px là bảng, < 640px là danh sách thẻ; modal/drawer < 640px là bottom sheet.
@@ -1022,7 +1022,7 @@ Các cặp đã tính sẵn ở 3.2 đều ≥ 4.5:1. Khi buộc phải dùng c�
 
 ## 10. Định nghĩa hoàn thành (Definition of Done)
 
-1. Cả 9 phase đã commit riêng, `bash TEST.sh` đạt ở commit cuối.
+1. Cả 9 phase đã commit riêng, `bash scripts/TEST.sh` đạt ở commit cuối.
 2. Toàn bộ lệnh ở 9.2 không in ra gì (trừ ngoại lệ đã ghi).
 3. `git diff --stat 3b51ca4 -- src/domain src/mock src/hooks src/app/router.js src/app/routes.jsx` rỗng; `git diff 3b51ca4 -- src/app/menus.js` chỉ khác iconKey.
 4. Kiểm tra 9.3 không còn khác biệt ngoài danh sách cho phép.
@@ -1084,14 +1084,14 @@ Dark mode · đổi font · thêm ảnh/minh họa · thêm trang/mục menu · 
 - Trang chủ IUH (cách đặt logo trắng trên nền xanh, dùng Inter): https://iuh.edu.vn/
 - UI UX Pro Max (cục bộ): kiểu "Accessible & Ethical" cho giáo dục/chính phủ; chống mẫu "AI purple/pink gradients", "ornate design", "motion effects"; checklist tương phản 4.5:1, vùng chạm 44px, focus thấy được, reduced-motion.
 - Impeccable v4.8.0 (cục bộ): `reference/craft-floor.md` (danh sách "Refuse"/"ban"), `reference/operate.md`, `reference/mode-operate.md`.
-- Tài liệu dự án: `PRODUCT.md`, `DESIGN.md`, `NGHIEP-VU.md`, `coding_plan/KSTN-PROTOTYPE-IMPLEMENTATION-PLAN.md`, `coding_plan/UAT-TEST-GUIDE.md`.
+- Tài liệu dự án: `PRODUCT.md`, `DESIGN.md`, `NGHIEP-VU.md`, `docs/planning/coding-plan/KSTN-PROTOTYPE-IMPLEMENTATION-PLAN.md`, `docs/planning/coding-plan/UAT-TEST-GUIDE.md`.
 
 ### 12.4 Mẫu báo cáo cuối mỗi phase (agent điền)
 
 ```text
 PHASE n — <tên>
 Tệp đã sửa: …
-Kết quả bash TEST.sh: pass/fail (dán 4 dòng kết luận)
+Kết quả bash scripts/TEST.sh: pass/fail (dán 4 dòng kết luận)
 Cổng grep 9.2: đạt / còn (liệt kê)
 Bảo toàn nội dung 9.3: đạt / khác biệt (liệt kê)
 Kiểm bằng mắt 9.4: 1440 / 1024 / 390 — đạt / vấn đề

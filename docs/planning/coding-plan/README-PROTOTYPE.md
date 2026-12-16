@@ -9,8 +9,8 @@ node node_modules/vite/bin/vite.js --host 127.0.0.1
 # Mở http://127.0.0.1:5173/
 
 npm test
-node coding_plan/verify-render.mjs
-node coding_plan/verify-routes.mjs
+node docs/planning/coding-plan/verify-render.mjs
+node docs/planning/coding-plan/verify-routes.mjs
 node node_modules/vite/bin/vite.js build --outDir /tmp/kstn-prototype-build
 ```
 
@@ -67,6 +67,6 @@ Các kịch bản có thể làm độc lập sau reset. Nếu muốn chạy R2 
 - `src/mock/services`: kiểm quyền, validate, ghi audit và tác dụng phụ trên bản clone.
 - `src/mock/client.js`: tuần tự hóa call và commit; `backend.jsx` nối React/persistence.
 - `src/app`: router, guard, menu và workspace; `src/features`: giao diện gọi backend.
-- `coding_plan/progress`: báo cáo từng giai đoạn, UAT và ma trận G-01…G-25.
+- `docs/planning/coding-plan/progress`: báo cáo từng giai đoạn, UAT và ma trận G-01…G-25.
 
 240 test tự động và render smoke 110 tổ hợp route/vai trò đã đạt ở lần kiểm cuối được ghi trong báo cáo. Các kịch bản U1–U15 được kiểm tự động qua mock client. **Chưa xác minh thủ công bằng trình duyệt:** browser host của công cụ hiện không khả dụng; responsive 1440/1024/390, focus/console, tải-xem-xóa tệp IndexedDB thực và toàn bộ click path UAT cần kiểm lại khi có trình duyệt. Không coi render SSR là kiểm UI hoàn chỉnh.
