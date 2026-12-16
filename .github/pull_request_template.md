@@ -48,11 +48,11 @@ Closes #
 - [ ] Nhánh được tạo từ `develop` và đặt tên đúng quy ước (`feat/<issue>-<slug>`, `fix/<issue>-<slug>`, `docs/<slug>`)
 - [ ] Commit theo **Conventional Commits**, không có commit rác (`wip`, `fix again`, `test`)
 - [ ] `pnpm test` chạy pass ở local
-- [ ] `pnpm build` (hoặc `bash TEST.sh`) chạy pass ở local, không có warning mới
+- [ ] `pnpm build` (hoặc `bash scripts/TEST.sh`) chạy pass ở local, không có warning mới
 - [ ] Đã tự review diff, không còn `console.log` / code debug / comment thừa
 - [ ] Không có file bí mật: `.env`, `.env.*`, key, token, chứng chỉ, dữ liệu thật của sinh viên
 - [ ] Không có thay đổi ngoài phạm vi issue (không format lan man, không xoá code không liên quan)
-- [ ] Tài liệu/`README.md`/`DESIGN.md` đã cập nhật nếu hành vi hoặc giao diện thay đổi
+- [ ] Tài liệu/`README.md`/`docs/reference/DESIGN.md` đã cập nhật nếu hành vi hoặc giao diện thay đổi
 - [ ] Dữ liệu demo mới (nếu có) được ghi rõ là dữ liệu minh hoạ
 - [ ] PR nhắm vào `develop` (không phải `main`), merge bằng **Squash and merge**
 - [ ] Đã nhờ thành viên còn lại review và approve

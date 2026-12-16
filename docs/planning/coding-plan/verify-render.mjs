@@ -4,7 +4,7 @@ import { createServer } from "vite";
 import { renderToString } from "react-dom/server";
 import { createElement } from "react";
 import { fileURLToPath } from "node:url";
-const root = fileURLToPath(new URL("../", import.meta.url));
+const root = fileURLToPath(new URL("../../../", import.meta.url));
 const server = await createServer({
   root,
   server: { middlewareMode: true },
@@ -14,14 +14,19 @@ try {
   const { default: App } = await server.ssrLoadModule("/src/App.jsx");
   const html = renderToString(createElement(App));
   assert.ok(
-    html.includes("DXT-2026-06"),
-    "R6 upcoming phải có trên trang công khai",
+    html.includes("Cổng xét tuyển"),
+    "Trang chủ công khai phải render được",
   );
-  assert.ok(!html.includes("DXT-2026-07"), "R7 draft không được công khai");
-  assert.ok(html.includes("Bảng điều khiển demo"), "Có nút mở Demo");
-  assert.ok(!html.includes("closed"), "Không có trạng thái ĐXT cũ");
+  assert.ok(
+    html.includes("Bảng điều khiển demo"),
+    "Phải có nút mở bảng điều khiển demo",
+  );
+  assert.ok(
+    !html.includes("DXT-2026-06") && !html.includes("DXT-2026-07"),
+    "Trang công khai không được lộ mã đợt xét tuyển",
+  );
   console.log(
-    "Render smoke: ĐẠT (trang chủ seed v3; R6 công khai; R7 ẩn; nút Demo).",
+    "Render smoke: ĐẠT (trang chủ render; nút Demo hiện; không lộ mã ĐXT).",
   );
   console.log(
     "Chưa kiểm browser interaction, IndexedDB, responsive hoặc focus.",

@@ -1,6 +1,6 @@
 # HƯỚNG DẪN DEMO — WEB XÉT TUYỂN KSTN/CNTN IUH
 
-> Bản rút gọn của `coding_plan/UAT-TEST-GUIDE.md`, dùng để trình bày với giảng viên.
+> Bản rút gọn của `docs/planning/coding-plan/UAT-TEST-GUIDE.md`, dùng để trình bày với giảng viên.
 > Mỗi mục gồm: **tài khoản → thao tác → điều cần cho giảng viên thấy**. Chi tiết kiểm thử đầy đủ xem ở bản gốc (mã mục ghi trong ngoặc, ví dụ `A1`, `C2`).
 
 **Viết tắt:** ĐXT = đợt xét tuyển · GVPT = giảng viên phụ trách lớp · CNN = chủ nhiệm ngành · BLĐ khoa = ban lãnh đạo khoa · PĐT = Phòng Đào tạo · BB/UT = tiêu chí bắt buộc / ưu tiên.
@@ -12,7 +12,7 @@
 ### Khởi động
 
 ```bash
-bash run.sh        # mở http://127.0.0.1:5173/  (Windows: RUN.bat)
+bash scripts/run.sh        # mở http://127.0.0.1:5173/  (Windows: scripts/RUN.bat)
 ```
 
 Dùng Chrome/Edge, cửa sổ rộng từ 1280px. Chuẩn bị sẵn: 1 tệp PDF nhỏ, 1 ảnh PNG/JPG, 1 tệp `.docx`, 1 tệp PDF trên 10 MB.

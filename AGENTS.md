@@ -85,7 +85,7 @@ Nếu phát hiện bí mật đã bị stage: `git restore --staged <file>` (ch�
 1. **Khảo sát trước khi sửa:** đọc file liên quan, chạy `git status` (không dùng `-f`/`clean`), xác nhận nhánh hiện tại.
 2. **Tạo nhánh từ `develop`** theo quy ước `feat/<issue>-<slug>`, `fix/<issue>-<slug>`, `docs/<slug>` (xem `CONTRIBUTING.md`).
 3. **Sửa tối thiểu, đúng phạm vi.** Không format toàn repo, không xoá code không liên quan, không đổi cấu hình ngoài yêu cầu.
-4. **Kiểm tra:** `pnpm test`, `pnpm build` (hoặc `bash TEST.sh`). Không tuyên bố "đã xong" khi chưa chạy.
+4. **Kiểm tra:** `pnpm test`, `pnpm build` (hoặc `bash scripts/TEST.sh`). Không tuyên bố "đã xong" khi chưa chạy.
 5. **Commit theo Conventional Commits:** `feat(scope): …`, `fix(scope): …`, `refactor: …`, `docs: …`, `chore: …`, `test: …`.
 6. **Push nhánh tính năng**, mở PR vào `develop`, điền `.github/pull_request_template.md`. Không merge, không bật auto-merge trừ khi được yêu cầu rõ.
 7. **Báo cáo:** liệt kê file đã đổi, lệnh đã chạy, kết quả test, việc còn lại.
@@ -159,4 +159,4 @@ Không chấp nhận: im lặng, tin nhắn cũ, file TODO, comment trong code, 
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Mô hình nhánh, commit convention, quy trình PR, review chéo |
 | [`.github/pull_request_template.md`](.github/pull_request_template.md) | Mẫu PR bắt buộc |
 | [`README.md`](README.md) | Cài đặt, chạy, test, cấu trúc dự án |
-| [`PRODUCT.md`](PRODUCT.md) / [`DESIGN.md`](DESIGN.md) | Bối cảnh sản phẩm và hệ thống thiết kế |
+| [`docs/reference/PRODUCT.md`](docs/reference/PRODUCT.md) / [`docs/reference/DESIGN.md`](docs/reference/DESIGN.md) | Bối cảnh sản phẩm và hệ thống thiết kế |

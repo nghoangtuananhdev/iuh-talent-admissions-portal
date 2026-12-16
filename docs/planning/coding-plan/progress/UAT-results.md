@@ -45,6 +45,6 @@ Ngày 10/11/2026. Dữ liệu được khởi tạo mới cho từng kịch bả
 
 Các kịch bản U1–U15 và các cổng P3–P10 đã được chạy trên giao diện thật bằng Chromium headless (Playwright) với server dev, ở 1440px; kiểm tra tràn ngang thêm ở 1024px và 390px. Kết quả: **ĐẠT** sau khi sửa các lỗi ghi ở `DECISIONS-ADDENDUM.md` mục A-15. Console không có lỗi/cảnh báo của ứng dụng (chỉ một yêu cầu 404 cho favicon).
 
-Vẫn **chưa xác minh bằng mắt người**: mở CSV bằng Excel, In/Lưu PDF, điều hướng bàn phím/focus, reduced motion, đồng bộ đa tab. Hướng dẫn nghiệm thu thủ công từng bước: `coding_plan/UAT-TEST-GUIDE.md`.
+Vẫn **chưa xác minh bằng mắt người**: mở CSV bằng Excel, In/Lưu PDF, điều hướng bàn phím/focus, reduced motion, đồng bộ đa tab. Hướng dẫn nghiệm thu thủ công từng bước: `docs/planning/coding-plan/UAT-TEST-GUIDE.md`.
 
 `npm test`: 245 pass, 0 fail (thêm 5 test hồi quy).

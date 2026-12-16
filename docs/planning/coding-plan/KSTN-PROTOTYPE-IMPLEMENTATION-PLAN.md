@@ -51,7 +51,7 @@
 - **Mọi thay đổi trạng thái/điểm/quyền/phê duyệt phải ghi audit log** (BR-15).
 - **Không đổi token thiết kế** trong `src/styles/theme.css`. Không viết mã hex hay `text-[..px]` trong JSX (quy ước của `DESIGN.md`).
 - **Toàn bộ chữ trên giao diện là tiếng Việt có dấu**, dùng đúng thuật ngữ MP §2 (ĐXT, GVPT, CNN, BLĐ khoa, PĐT, BB, UT…).
-- **Không tự ý “cải tiến” nghiệp vụ.** Gặp chỗ chưa rõ: tìm trong §3. Nếu §3 không có, chọn phương án đơn giản nhất không vi phạm MP, ghi vào `coding_plan/DECISIONS-ADDENDUM.md` (tạo mới nếu chưa có) và báo trong báo cáo giai đoạn.
+- **Không tự ý “cải tiến” nghiệp vụ.** Gặp chỗ chưa rõ: tìm trong §3. Nếu §3 không có, chọn phương án đơn giản nhất không vi phạm MP, ghi vào `docs/planning/coding-plan/DECISIONS-ADDENDUM.md` (tạo mới nếu chưa có) và báo trong báo cáo giai đoạn.
 - **Không động vào** thư mục `.agents/`, `.impeccable/`, `node_modules/`, `dist/`. Không hoàn tác các thay đổi chưa commit có sẵn trong working tree mà không liên quan đến việc của mình.
 - **Git:** chỉ commit khi người dùng cho phép. Nếu được phép, làm trên nhánh `feat/master-plan-alignment`, mỗi giai đoạn 1 commit, message dạng `feat(p3): auth + OTP mock theo MP 5.4`.
 - **Chạy được trên máy không có pnpm:** dùng `node node_modules/vite/bin/vite.js build` để build và `node --test` để test (xem §12.1).
@@ -1049,7 +1049,7 @@ Thêm các trang mới vào `src/dev/Gallery.jsx` khi phù hợp (tùy chọn).
 
 ## 11. Lộ trình theo giai đoạn (có cổng nghiệm thu)
 
-> Mỗi giai đoạn: làm → chạy `npm test` (khi đã có) + build → tự kiểm theo cổng → viết báo cáo theo mẫu §14.3 vào `coding_plan/progress/P<n>-report.md`. **Không qua cổng thì không sang giai đoạn sau.**
+> Mỗi giai đoạn: làm → chạy `npm test` (khi đã có) + build → tự kiểm theo cổng → viết báo cáo theo mẫu §14.3 vào `docs/planning/coding-plan/progress/P<n>-report.md`. **Không qua cổng thì không sang giai đoạn sau.**
 
 ### P0 — Chuẩn bị (≤ 0.5 ngày)
 - Đọc tài liệu (§0.2). Chạy build gốc: `node node_modules/vite/bin/vite.js build` ⇒ phải thành công trước khi sửa.
@@ -1058,7 +1058,7 @@ Thêm các trang mới vào `src/dev/Gallery.jsx` khi phù hợp (tùy chọn).
   "test": "node --test \"src/**/*.test.js\"",
   "verify": "node --test \"src/**/*.test.js\" && vite build"
   ```
-- Tạo `coding_plan/progress/`.
+- Tạo `docs/planning/coding-plan/progress/`.
 - **Cổng P0:** build gốc OK; `npm test` chạy được (0 test cũng được).
 
 ### P1 — Domain thuần + test (nền móng, ưu tiên cao nhất)
@@ -1106,8 +1106,8 @@ Tạo `src/domain/constants.js, errors.js, time.js, identity.js, scoring.js, ran
 - **Cổng P10:** mọi thao tác ở P3–P9 xuất hiện trong Nhật ký với before/after; đổi `files.maxMb` ở Cấu hình thành 2 ⇒ upload 3 MB bị chặn; CSV mở bằng Excel hiển thị đúng tiếng Việt.
 
 ### P11 — Hoàn thiện, dọn dẹp, tài liệu
-- Xóa file cũ (§4.2), sửa `Gallery.jsx`, cập nhật `DESIGN.md` mục 3 (luồng mới), viết `coding_plan/README-PROTOTYPE.md` (cách chạy, TK demo, kịch bản trình diễn 10 phút).
-- Chạy toàn bộ UAT §12.3 và ghi kết quả vào `coding_plan/progress/UAT-results.md`.
+- Xóa file cũ (§4.2), sửa `Gallery.jsx`, cập nhật `DESIGN.md` mục 3 (luồng mới), viết `docs/planning/coding-plan/README-PROTOTYPE.md` (cách chạy, TK demo, kịch bản trình diễn 10 phút).
+- Chạy toàn bộ UAT §12.3 và ghi kết quả vào `docs/planning/coding-plan/progress/UAT-results.md`.
 - Kiểm 3 khổ màn hình 1440/1024/390, không cuộn ngang trang; console không lỗi/không cảnh báo key.
 - **Cổng P11 = Definition of Done §14.2.**
 
@@ -1146,7 +1146,7 @@ Test viết bằng `import { test, describe } from "node:test"; import assert fr
 
 ### 12.3 Kịch bản UAT (trình diễn & nghiệm thu thủ công)
 
-> Thực hiện sau “Khôi phục dữ liệu mẫu”. Ghi kết quả Đạt/Không đạt + ảnh chụp (nếu có) vào `coding_plan/progress/UAT-results.md`.
+> Thực hiện sau “Khôi phục dữ liệu mẫu”. Ghi kết quả Đạt/Không đạt + ảnh chụp (nếu có) vào `docs/planning/coding-plan/progress/UAT-results.md`.
 
 | # | Kịch bản | Bước | Kết quả mong đợi |
 |---|---|---|---|
@@ -1220,7 +1220,7 @@ Test viết bằng `import { test, describe } from "node:test"; import assert fr
 ### 14.2 Definition of Done (toàn dự án)
 1. `npm test` (hoặc `node --test "src/**/*.test.js"`) xanh, đủ danh sách §12.2.
 2. `node node_modules/vite/bin/vite.js build` thành công cho cả 7 entry HTML.
-3. U1–U15 đạt, có ghi chép trong `coding_plan/progress/UAT-results.md`.
+3. U1–U15 đạt, có ghi chép trong `docs/planning/coding-plan/progress/UAT-results.md`.
 4. Tất cả G-01…G-25 ở §2.2 được đánh dấu xử lý trong báo cáo cuối, kèm đường dẫn file.
 5. Không còn import tới `src/data/demo-store.jsx`, `src/data/admissions.js`, `src/data/fixtures.js`.
 6. Kiểm tra grep:
@@ -1231,9 +1231,9 @@ Test viết bằng `import { test, describe } from "node:test"; import assert fr
    grep -rnE "#[0-9a-fA-F]{3,6}\b|text-\[[0-9.]+px\]" src --include=*.jsx  # 0 kết quả mới
    ```
 7. Giao diện không cuộn ngang ở 1440/1024/390; console sạch.
-8. `coding_plan/README-PROTOTYPE.md` có: cách chạy, bảng TK demo, kịch bản trình diễn 10 phút (gợi ý: U1 → duyệt R2 → chốt → CNN/BLĐ/PĐT công bố R5 → tra cứu kết quả công khai).
+8. `docs/planning/coding-plan/README-PROTOTYPE.md` có: cách chạy, bảng TK demo, kịch bản trình diễn 10 phút (gợi ý: U1 → duyệt R2 → chốt → CNN/BLĐ/PĐT công bố R5 → tra cứu kết quả công khai).
 
-### 14.3 Mẫu báo cáo giai đoạn (`coding_plan/progress/P<n>-report.md`)
+### 14.3 Mẫu báo cáo giai đoạn (`docs/planning/coding-plan/progress/P<n>-report.md`)
 
 ```markdown
 # Báo cáo P<n> – <tên giai đoạn>

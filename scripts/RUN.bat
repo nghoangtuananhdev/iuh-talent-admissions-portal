@@ -1,8 +1,9 @@
 @echo off
 setlocal EnableDelayedExpansion
 
-rem Luon dam bao chuyen ve thu muc chua file batch nay, ho tro moi o dia va khoang trang
-set "PROJECT_DIR=%~dp0"
+rem Luon dam bao chuyen ve thu muc goc du an (scripts/..), ho tro moi o dia va khoang trang
+set "SCRIPT_DIR=%~dp0"
+for %%I in ("%SCRIPT_DIR%..") do set "PROJECT_DIR=%%~fI"
 cd /d "%PROJECT_DIR%"
 
 title IUH Talent Admissions Portal - Local Server
