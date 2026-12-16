@@ -249,9 +249,9 @@ main      ← production, luôn deploy được, được bảo vệ
 | Commit | [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`, `test:`, `style:`, `perf:` — thể mệnh lệnh, tiêu đề ≤ 72 ký tự |
 | Pull Request | Nhắm vào `develop`, điền `.github/pull_request_template.md`, liên kết issue bằng `Closes #<n>` |
 | Review | Tối thiểu **1 approving review** từ thành viên còn lại trước khi merge |
-| Merge | Chỉ dùng **Squash and merge**, xoá nhánh nguồn sau khi merge |
+| Merge | PR vào `develop`: **Squash and merge**, xoá nhánh nguồn sau khi merge |
 | Push trực tiếp | Cấm trên `main` và `develop` (được enforce bằng repository ruleset) |
-| Phát hành | PR `develop → main`, có review, squash-merge, sau đó tạo tag `vX.Y.Z` |
+| Phát hành | PR `develop → main`: **Merge commit** (không squash), sau đó tạo tag `vX.Y.Z` |
 
 Quy định đầy đủ: [`CONTRIBUTING.md`](CONTRIBUTING.md). Quy tắc cho AI Agent: [`AGENTS.md`](AGENTS.md).
 

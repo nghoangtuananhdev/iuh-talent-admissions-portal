@@ -54,7 +54,7 @@ Closes #
 - [ ] Không có thay đổi ngoài phạm vi issue (không format lan man, không xoá code không liên quan)
 - [ ] Tài liệu/`README.md`/`docs/reference/DESIGN.md` đã cập nhật nếu hành vi hoặc giao diện thay đổi
 - [ ] Dữ liệu demo mới (nếu có) được ghi rõ là dữ liệu minh hoạ
-- [ ] PR nhắm vào `develop` (không phải `main`), merge bằng **Squash and merge**
+- [ ] PR nhắm vào `develop` (không phải `main`), merge bằng **Squash and merge** (release `develop → main` dùng **Merge commit**)
 - [ ] Đã nhờ thành viên còn lại review và approve
 
 ## Ghi chú cho Reviewer
