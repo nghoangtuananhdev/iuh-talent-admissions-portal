@@ -127,9 +127,9 @@ Chỉ mở PR khi cả hai lệnh trên pass ở local.
 - Tác giả phản hồi mọi comment (sửa hoặc giải thích), không tự resolve thay reviewer.
 - Không tự approve PR của chính mình.
 
-### 4.4 Merge
+### 4.4 Merge vào `develop`
 
-- Chỉ dùng **Squash and merge** — giữ `develop` tuyến tính, mỗi PR = 1 commit sạch.
+- PR từ nhánh tính năng → `develop`: dùng **Squash and merge** — giữ `develop` tuyến tính, mỗi PR = 1 commit sạch.
 - Tiêu đề squash commit theo Conventional Commits (GitHub gợi ý từ tiêu đề PR — kiểm tra lại trước khi xác nhận).
 - Xoá nhánh nguồn sau khi merge (`Delete branch`).
 - Cập nhật local:
@@ -139,12 +139,15 @@ git switch develop && git pull --ff-only origin develop
 git branch -d feat/12-application-wizard
 ```
 
+> **Ngoại lệ bắt buộc:** PR đồng bộ `main → develop` (back-merge sau release) phải dùng **Merge commit**, không squash — nếu squash, `main` sẽ mất quan hệ tổ tiên với `develop` và mọi PR release sau đó sẽ xung đột giả.
+
 ### 4.5 Phát hành lên `main`
 
 1. Tạo PR `develop → main`, tiêu đề `chore(release): vX.Y.Z`.
 2. Cần 1 approving review, `pnpm verify` pass.
-3. Merge bằng **Squash and merge** → GitHub Actions tự deploy GitHub Pages.
+3. Merge bằng **Merge commit** (không squash) → giữ nguyên lịch sử `develop` và quan hệ nhánh; GitHub Actions tự deploy GitHub Pages.
 4. Tạo tag: `git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin vX.Y.Z`.
+5. Sau khi release, back-merge `main → develop` nếu `main` có commit sửa nóng (hotfix): `git switch develop && git merge origin/main` rồi đẩy qua PR bằng **Merge commit**.
 
 ---
 
