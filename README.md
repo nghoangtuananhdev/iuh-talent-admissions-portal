@@ -1,7 +1,7 @@
-# IUH Talent Admissions Portal
+# Cổng xét tuyển CNTN & KSTN — IUH
 
 > Cổng thông tin xét tuyển **Cử nhân tài năng (CNTN)** và **Kỹ sư tài năng (KSTN)** — Trường Đại học Công nghiệp TP.HCM (IUH).
-> A role-aware web portal that runs the full talent-program admissions lifecycle: public discovery → student application → multi-level review and approval → published results and class records.
+> Ứng dụng web phân quyền theo vai trò, bao phủ toàn bộ vòng đời xét tuyển: công bố đợt xét tuyển → sinh viên nộp hồ sơ → duyệt và phê duyệt nhiều cấp → công bố kết quả và quản lý lớp.
 
 [![Stack](https://img.shields.io/badge/React-19-149eca)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff)](https://vite.dev)
@@ -10,86 +10,105 @@
 
 ---
 
-## Overview
+## Mục lục
 
-The portal models the real academic hierarchy `Khoa → Ngành → Lớp` and the institutional approval chain rather than a generic CRUD admin panel. Every screen is scoped by the signed-in user's role and organizational scope.
-
-**Current status:** frontend prototype. All data lives in an in-memory mock backend persisted to `localStorage` (`iuh_talent_v3_db`). No server, no real authentication, no external services.
-
-### Feature highlights
-
-| Area | Capabilities |
-|---|---|
-| Public site | Landing page, active admission rounds, eligibility info, login / register / password recovery |
-| Student | Application wizard with document upload, draft & submit, supplemental requests, eligibility-maintenance applications, profile, notifications |
-| Lecturer | Class dashboard, application review, criteria reference, class reports, student password reset |
-| Program head (Trưởng ngành) | Major dashboard, CN/KSTN class management, student roster import, review queue, list confirmation, lecturer scoping |
-| Faculty leadership (Lãnh đạo khoa) | Faculty dashboard, major & class management, criteria sets, faculty-level approval, reports |
-| Training office (Phòng Đào tạo) | School-wide dashboard, applications/classes lookup, final approval & result publication, reports, audit log |
-| Administrator | Faculty/major catalog, classes, staff & student accounts, permissions, admission rounds, system configuration, audit log, email outbox |
-| Cross-cutting | Role/scope-based permissions, status machines for applications and rounds, ranking & scoring, notifications, audit trail, export, synchronous multi-step approval flow |
+- [Tổng quan](#tổng-quan)
+- [Tính năng nổi bật](#tính-năng-nổi-bật)
+- [Công nghệ sử dụng](#công-nghệ-sử-dụng)
+- [Cấu trúc thư mục](#cấu-trúc-thư-mục)
+- [Yêu cầu hệ thống](#yêu-cầu-hệ-thống)
+- [Cài đặt](#cài-đặt)
+- [Biến môi trường](#biến-môi-trường)
+- [Chạy dự án](#chạy-dự-án)
+- [Tài khoản demo](#tài-khoản-demo)
+- [Kiểm thử & xác minh](#kiểm-thử--xác-minh)
+- [Build & triển khai](#build--triển-khai)
+- [Quy trình Git & quy ước](#quy-trình-git--quy-ước)
+- [Tài liệu dự án](#tài-liệu-dự-án)
+- [Bản quyền & dữ liệu](#bản-quyền--dữ-liệu)
 
 ---
 
-## Tech Stack
+## Tổng quan
 
-| Layer | Technology |
+Dự án mô phỏng đúng cấu trúc học vụ thực tế `Khoa → Ngành → Lớp` cùng chuỗi phê duyệt của nhà trường, thay vì một trang quản trị CRUD chung chung. Mọi màn hình đều bị giới hạn theo vai trò và phạm vi tổ chức của người đăng nhập.
+
+**Trạng thái hiện tại:** prototype frontend. Toàn bộ dữ liệu nằm trong backend giả lập chạy trong bộ nhớ và được lưu vào `localStorage` (`iuh_talent_v3_db`). Chưa có server, chưa có xác thực thật, chưa tích hợp dịch vụ ngoài.
+
+### Tính năng nổi bật
+
+| Khu vực | Chức năng |
 |---|---|
-| UI library | React 19.2 (`react`, `react-dom`) |
-| Build tool | Vite 8 (`@vitejs/plugin-react`) with multi-page build (7 HTML entries) |
-| Styling | Tailwind CSS 4 via `@tailwindcss/vite` + project design tokens (`src/styles.css`, `DESIGN.md`) |
-| Icons | `lucide-react` |
-| Motion | `motion` |
-| 3D / hero visuals | `three` |
-| State & data | React context + custom mock service layer (`src/mock`) |
-| Tests | Node.js built-in test runner (`node --test`) |
-| Package manager | pnpm 11 (lockfile committed) |
-| Runtime | Node.js ≥ 20 (Node 22 LTS recommended) |
+| Trang công khai | Trang chủ, danh sách đợt xét tuyển đang mở, thông tin điều kiện dự tuyển, đăng nhập / đăng ký / quên mật khẩu |
+| Sinh viên | Wizard nộp hồ sơ kèm tải tài liệu minh chứng, lưu nháp & nộp, bổ sung hồ sơ theo yêu cầu, hồ sơ duy trì điều kiện, thông tin cá nhân, thông báo |
+| Giảng viên | Tổng quan lớp, duyệt hồ sơ, tra cứu bộ tiêu chí, báo cáo lớp, đặt lại mật khẩu sinh viên |
+| Trưởng ngành | Tổng quan ngành, quản lý lớp CN/KSTN, nhập danh sách sinh viên, hàng đợi duyệt hồ sơ, xác nhận danh sách, phân quyền giảng viên theo ngành |
+| Lãnh đạo khoa | Tổng quan khoa, quản lý ngành & lớp, bộ tiêu chí, phê duyệt cấp khoa, báo cáo |
+| Phòng Đào tạo | Tổng quan toàn trường, tra cứu hồ sơ/lớp, phê duyệt cuối & công bố kết quả, báo cáo, nhật ký |
+| Quản trị viên | Danh mục Khoa/Ngành, lớp, tài khoản giảng viên & sinh viên, phân quyền, đợt xét tuyển, cấu hình hệ thống, nhật ký, hàng đợi email |
+| Xuyên suốt | Phân quyền theo vai trò & phạm vi, máy trạng thái cho hồ sơ và đợt xét tuyển, tính điểm & xếp hạng, thông báo, nhật ký thao tác, xuất dữ liệu, luồng phê duyệt nhiều cấp |
+
+---
+
+## Công nghệ sử dụng
+
+| Thành phần | Công nghệ |
+|---|---|
+| Thư viện UI | React 19.2 (`react`, `react-dom`) |
+| Build tool | Vite 8 (`@vitejs/plugin-react`), build đa trang với 7 entry HTML |
+| Styling | Tailwind CSS 4 qua `@tailwindcss/vite` + design token của dự án (`src/styles.css`, `DESIGN.md`) |
+| Icon | `lucide-react` |
+| Animation | `motion` |
+| Đồ hoạ 3D / hero | `three` |
+| State & dữ liệu | React context + lớp service giả lập (`src/mock`) |
+| Kiểm thử | Node.js built-in test runner (`node --test`) |
+| Quản lý package | pnpm 11 (lockfile được commit) |
+| Runtime | Node.js ≥ 20 (khuyến nghị Node 22 LTS) |
 | CI/CD | GitHub Actions → GitHub Pages (`.github/workflows/deploy-pages.yml`) |
 
 ---
 
-## Project Structure
+## Cấu trúc thư mục
 
 ```
 .
-├── index.html                      # Public entry (landing, auth, public pages)
-├── quan-tri-vien.html              # Admin workspace entry
-├── dai-dien-phong-dao-tao.html     # Training office entry
-├── ban-lanh-dao-khoa.html          # Faculty leadership entry
-├── chu-nhiem-nganh.html            # Program head entry
-├── giang-vien-phu-trach.html       # Lecturer entry
-├── sinh-vien.html                  # Student entry
-├── vite.config.js                  # Multi-page build + dev server config
-├── run.sh / RUN.bat                # One-command local launcher (bash / Windows)
-├── TEST.sh / TESTING.bat           # Full verification runner
+├── index.html                      # Entry công khai (trang chủ, đăng nhập, đăng ký)
+├── quan-tri-vien.html              # Workspace quản trị viên
+├── dai-dien-phong-dao-tao.html     # Workspace Phòng Đào tạo
+├── ban-lanh-dao-khoa.html          # Workspace lãnh đạo khoa
+├── chu-nhiem-nganh.html            # Workspace trưởng ngành
+├── giang-vien-phu-trach.html       # Workspace giảng viên
+├── sinh-vien.html                  # Workspace sinh viên
+├── vite.config.js                  # Cấu hình build đa trang + dev server
+├── run.sh / RUN.bat                # Script khởi chạy local (bash / Windows)
+├── TEST.sh / TESTING.bat           # Script kiểm tra toàn bộ
 ├── src/
-│   ├── main.jsx                    # Bootstraps React, picks role from <body data-role>
-│   ├── App.jsx                     # Provider composition + router host
-│   ├── app/                        # Router, route table, menus, AuthGate, workspace shell
-│   ├── components/                 # Shared UI: layout, primitives (Button, Panel…), tables
-│   ├── data/                       # Page metadata, status definitions
-│   ├── domain/                     # Pure business logic + unit tests
-│   │   ├── application-machine.js  # Application status machine
-│   │   ├── round-machine.js        # Admission round lifecycle
-│   │   ├── permissions.js          # Role & scope resolution
-│   │   ├── scoring.js / ranking.js # Criteria scoring, ranking, publish rules
+│   ├── main.jsx                    # Khởi tạo React, đọc vai trò từ <body data-role>
+│   ├── App.jsx                     # Ghép provider + router
+│   ├── app/                        # Router, bảng route, menu, AuthGate, khung workspace
+│   ├── components/                 # UI dùng chung: layout, primitive (Button, Panel…), bảng
+│   ├── data/                       # Metadata trang, định nghĩa trạng thái
+│   ├── domain/                     # Logic nghiệp vụ thuần + unit test
+│   │   ├── application-machine.js  # Máy trạng thái hồ sơ
+│   │   ├── round-machine.js        # Vòng đời đợt xét tuyển
+│   │   ├── permissions.js          # Phân giải vai trò & phạm vi
+│   │   ├── scoring.js / ranking.js # Tính điểm, xếp hạng, quy tắc công bố
 │   │   └── *.test.js
-│   ├── features/                   # Feature modules grouped by role/domain function
-│   ├── hooks/                      # Reusable React hooks
-│   ├── mock/                       # In-memory backend
-│   │   ├── schema.js               # DB shape + schema version
-│   │   ├── seed/                   # Demo dataset (accounts, classes, applications…)
-│   │   ├── services/               # Service modules behind the mock client
-│   │   ├── persistence.js          # localStorage persistence
-│   │   └── client.js               # Async client facade used by the UI
-│   ├── styles.css                  # Tailwind layers + design tokens
-│   └── dev/Gallery.jsx             # Component gallery (?gallery in dev only)
-├── assets/                         # IUH brand assets, fonts, images
-├── coding_plan/                    # Implementation plan, UAT guide, demo script
-├── PRODUCT.md                      # Product brief, users, constraints
-├── DESIGN.md                       # Visual system & design tokens
-├── NGHIEP-VU.md                    # Business rules (Vietnamese)
+│   ├── features/                   # Module chức năng theo vai trò/nghiệp vụ
+│   ├── hooks/                      # Hook React dùng lại
+│   ├── mock/                       # Backend giả lập
+│   │   ├── schema.js               # Cấu trúc DB + phiên bản schema
+│   │   ├── seed/                   # Dữ liệu demo (tài khoản, lớp, hồ sơ…)
+│   │   ├── services/               # Các service phía sau mock client
+│   │   ├── persistence.js          # Lưu trữ localStorage
+│   │   └── client.js               # Facade async cho UI
+│   ├── styles.css                  # Tailwind layers + design token
+│   └── dev/Gallery.jsx             # Gallery component (?gallery, chỉ ở dev)
+├── assets/                         # Nhận diện IUH, font, hình ảnh
+├── coding_plan/                    # Kế hoạch triển khai, hướng dẫn UAT, kịch bản demo
+├── PRODUCT.md                      # Brief sản phẩm: người dùng, mục tiêu, ràng buộc
+├── DESIGN.md                       # Hệ thống thiết kế & design token
+├── NGHIEP-VU.md                    # Quy tắc nghiệp vụ (tiếng Việt)
 └── .github/
     ├── pull_request_template.md
     └── workflows/deploy-pages.yml
@@ -97,158 +116,160 @@ The portal models the real academic hierarchy `Khoa → Ngành → Lớp` and th
 
 ---
 
-## Prerequisites
+## Yêu cầu hệ thống
 
-| Requirement | Version | Notes |
+| Yêu cầu | Phiên bản | Ghi chú |
 |---|---|---|
-| Node.js | ≥ 20 (22 LTS recommended) | `node --version` |
-| pnpm | 11.x | `corepack enable` then `corepack prepare pnpm@11.9.0 --activate` |
-| Git | any recent | |
+| Node.js | ≥ 20 (khuyến nghị 22 LTS) | Kiểm tra bằng `node --version` |
+| pnpm | 11.x | `corepack enable` rồi `corepack prepare pnpm@11.9.0 --activate` |
+| Git | bản gần đây | |
 
-> `npm` also works (`npm install`, `npm run dev`), but `pnpm-lock.yaml` is the committed lockfile — prefer pnpm so CI and local installs match.
+> `npm` cũng dùng được (`npm install`, `npm run dev`), nhưng `pnpm-lock.yaml` là lockfile được commit — nên dùng pnpm để môi trường local khớp với CI.
 
 ---
 
-## Installation
+## Cài đặt
 
 ```bash
-# 1. Clone
+# 1. Clone dự án
 git clone https://github.com/nghoangtuananhdev/iuh-talent-admissions-portal.git
 cd iuh-talent-admissions-portal
 
-# 2. Install dependencies
+# 2. Cài dependency
 corepack enable
 pnpm install
 ```
 
 ---
 
-## Environment Variables
+## Biến môi trường
 
-The prototype requires **no environment variables** — the mock backend and all configuration are bundled. Nothing is read from `import.meta.env` except Vite's built-in `DEV` flag.
+Prototype **không cần biến môi trường** — backend giả lập và toàn bộ cấu hình đã được đóng gói sẵn. Mã nguồn chỉ đọc cờ `DEV` có sẵn của Vite qua `import.meta.env`.
 
-Optional runtime variables (launcher scripts only):
+Biến tuỳ chọn cho script khởi chạy:
 
-| Variable | Default | Purpose |
+| Biến | Mặc định | Ý nghĩa |
 |---|---|---|
-| `KSTN_PORT` | `5173` | Port used by `run.sh` / `RUN.bat` |
+| `KSTN_PORT` | `5173` | Cổng dùng bởi `run.sh` / `RUN.bat` |
 
-If you add real backend configuration later, create `.env.local` (git-ignored) and document every new variable here. Never commit `.env`, `.env.*`, keys or tokens.
+Khi bổ sung backend thật, tạo `.env.local` (đã được git-ignore) và ghi lại đầy đủ mọi biến mới tại đây. Tuyệt đối không commit `.env`, `.env.*`, key hoặc token.
 
 ---
 
-## Run
+## Chạy dự án
 
 ```bash
 pnpm dev          # Vite dev server → http://127.0.0.1:5173/
 ```
 
-Or use the launchers (they validate Node.js and the port, then start Vite):
+Hoặc dùng script khởi chạy (tự kiểm tra Node.js và cổng trước khi chạy Vite):
 
 ```bash
 bash run.sh               # Linux / macOS
-RUN.bat                   # Windows (double-click)
+RUN.bat                   # Windows (nháy đúp)
 KSTN_PORT=5174 bash run.sh
 ```
 
-### Entry points
+### Các entry point
 
-| Role | URL |
+| Vai trò | Đường dẫn |
 |---|---|
-| Public | `http://127.0.0.1:5173/` |
-| Admin | `/quan-tri-vien.html` |
-| Training office | `/dai-dien-phong-dao-tao.html` |
-| Faculty leadership | `/ban-lanh-dao-khoa.html` |
-| Program head | `/chu-nhiem-nganh.html` |
-| Lecturer | `/giang-vien-phu-trach.html` |
-| Student | `/sinh-vien.html` |
-| Component gallery (dev only) | `http://127.0.0.1:5173/?gallery` |
+| Công khai | `http://127.0.0.1:5173/` |
+| Quản trị viên | `/quan-tri-vien.html` |
+| Phòng Đào tạo | `/dai-dien-phong-dao-tao.html` |
+| Lãnh đạo khoa | `/ban-lanh-dao-khoa.html` |
+| Trưởng ngành | `/chu-nhiem-nganh.html` |
+| Giảng viên | `/giang-vien-phu-trach.html` |
+| Sinh viên | `/sinh-vien.html` |
+| Gallery component (chỉ dev) | `http://127.0.0.1:5173/?gallery` |
 
-### Demo accounts
+---
 
-All seeded accounts use the password `demo1234`.
+## Tài khoản demo
 
-| Username | Role | Scope |
+Tất cả tài khoản seed dùng chung mật khẩu `demo1234`.
+
+| Tên đăng nhập | Vai trò | Phạm vi |
 |---|---|---|
-| `quantri` | Administrator | whole system |
-| `GV900` | Training office | whole school |
-| `GV004` | Faculty leadership | Faculty of IT |
-| `GV005` | Program head | Software Engineering major |
-| `GV001` | Lecturer | KTPM K20 class |
-| `21094501` | Student | demo student |
+| `quantri` | Quản trị viên | toàn hệ thống |
+| `GV900` | Phòng Đào tạo | toàn trường |
+| `GV004` | Lãnh đạo khoa | Khoa Công nghệ thông tin |
+| `GV005` | Trưởng ngành | Ngành Kỹ thuật phần mềm |
+| `GV001` | Giảng viên | Lớp KTPM K20 |
+| `21094501` | Sinh viên | sinh viên demo |
 
-Data is stored in `localStorage` under `iuh_talent_v3_db`. To reset the demo dataset, clear site data for `127.0.0.1:5173` and reload.
+Dữ liệu lưu trong `localStorage` với khoá `iuh_talent_v3_db`. Muốn reset dữ liệu demo: xoá site data của `127.0.0.1:5173` rồi tải lại trang.
 
 ---
 
-## Testing & Verification
+## Kiểm thử & xác minh
 
 ```bash
-pnpm test         # Unit tests (node --test src/**/*.test.js)
-pnpm verify       # Tests + production build
-bash TEST.sh      # Full check (tests, route/render verification, isolated build)
-TESTING.bat       # Windows equivalent
+pnpm test         # Unit test (node --test src/**/*.test.js)
+pnpm verify       # Test + build production
+bash TEST.sh      # Kiểm tra toàn bộ (test, xác minh route/render, build tách biệt)
+TESTING.bat       # Bản tương đương cho Windows
 ```
 
-`TEST.sh` never touches `dist/`; it builds into a temporary directory.
+`TEST.sh` không đụng vào `dist/`; nó build vào thư mục tạm.
 
 ---
 
-## Build & Deployment
+## Build & triển khai
 
 ```bash
-pnpm build        # → dist/ (multi-page, base "./")
-pnpm preview      # Serve the production build locally
+pnpm build        # → dist/ (đa trang, base "./")
+pnpm preview      # Chạy thử bản production ở local
 ```
 
-`.github/workflows/deploy-pages.yml` builds with pnpm and deploys `dist/` to GitHub Pages on every push to `main` (and via manual dispatch) using the Pages `workflow` build type.
+`.github/workflows/deploy-pages.yml` dùng pnpm để build và deploy `dist/` lên GitHub Pages mỗi khi push vào `main` (và khi chạy thủ công), với Pages build type là `workflow`.
 
-- **Live site:** https://nghoangtuananhdev.github.io/iuh-talent-admissions-portal/
-- Static hosting notes: `vite.config.js` uses `base: "./"`, so the build works from any sub-path without extra configuration.
-- All demo data stays in the visitor's `localStorage`; the deployed site is a pure static bundle.
+- **Site đang chạy:** https://nghoangtuananhdev.github.io/iuh-talent-admissions-portal/
+- `vite.config.js` đặt `base: "./"`, nên bản build chạy được từ mọi thư mục con mà không cần cấu hình thêm.
+- Toàn bộ dữ liệu demo nằm trong `localStorage` của người truy cập; site deploy chỉ là bundle tĩnh.
 
 ---
 
-## Git Workflow & Conventions
+## Quy trình Git & quy ước
 
-This project uses a two-branch model with protected branches and mandatory pull-request review.
+Dự án dùng mô hình hai nhánh, nhánh được bảo vệ và mọi thay đổi phải đi qua Pull Request có review.
 
 ```
-main      ← production, always deployable, protected
-  └── develop ← integration branch, protected
+main      ← production, luôn deploy được, được bảo vệ
+  └── develop ← nhánh tích hợp chung, được bảo vệ
         └── feat/12-application-wizard
         └── fix/27-ranking-order
         └── docs/git-workflow
 ```
 
-| Convention | Rule |
+| Quy ước | Nội dung |
 |---|---|
-| Branch source | Always branch off `develop` (`git switch -c feat/<issue>-<slug> develop`) |
-| Branch naming | `feat/<issue>-<slug>`, `fix/<issue>-<slug>`, `docs/<slug>`, `refactor/<issue>-<slug>`, `chore/<slug>` |
-| Commits | [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`, `test:`, `style:`, `perf:` — imperative, ≤ 72 chars subject |
-| Pull requests | Target `develop`, fill `.github/pull_request_template.md`, link the issue with `Closes #<n>` |
-| Review | At least **1 approving review** from the other team member before merge |
-| Merge | **Squash and merge** only; delete the source branch after merge |
-| Direct pushes | Forbidden on `main` and `develop` (enforced by repository rulesets) |
-| Releases | `develop → main` PR, reviewed, squash-merged; then tag `vX.Y.Z` |
+| Nhánh gốc | Luôn tạo từ `develop`: `git switch -c feat/<issue>-<slug> develop` |
+| Tên nhánh | `feat/<issue>-<slug>`, `fix/<issue>-<slug>`, `docs/<slug>`, `refactor/<issue>-<slug>`, `chore/<slug>` |
+| Commit | [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`, `test:`, `style:`, `perf:` — thể mệnh lệnh, tiêu đề ≤ 72 ký tự |
+| Pull Request | Nhắm vào `develop`, điền `.github/pull_request_template.md`, liên kết issue bằng `Closes #<n>` |
+| Review | Tối thiểu **1 approving review** từ thành viên còn lại trước khi merge |
+| Merge | Chỉ dùng **Squash and merge**, xoá nhánh nguồn sau khi merge |
+| Push trực tiếp | Cấm trên `main` và `develop` (được enforce bằng repository ruleset) |
+| Phát hành | PR `develop → main`, có review, squash-merge, sau đó tạo tag `vX.Y.Z` |
 
-Full rules: [`CONTRIBUTING.md`](CONTRIBUTING.md). Rules for AI agents: [`AGENTS.md`](AGENTS.md).
+Quy định đầy đủ: [`CONTRIBUTING.md`](CONTRIBUTING.md). Quy tắc cho AI Agent: [`AGENTS.md`](AGENTS.md).
 
 ---
 
-## Documentation
+## Tài liệu dự án
 
-| File | Content |
+| File | Nội dung |
 |---|---|
-| [`PRODUCT.md`](PRODUCT.md) | Product brief: users, purpose, capabilities, constraints |
-| [`DESIGN.md`](DESIGN.md) | Visual system, tokens, typography, component rules |
-| [`NGHIEP-VU.md`](NGHIEP-VU.md) | Business rules for `Khoa → Ngành → Lớp` (Vietnamese) |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Branching, commit, PR and review process |
-| [`AGENTS.md`](AGENTS.md) | Hard safety rules for AI coding agents |
-| `coding_plan/` | Implementation plan, UAT guide, demo script |
+| [`PRODUCT.md`](PRODUCT.md) | Brief sản phẩm: người dùng, mục tiêu, năng lực, ràng buộc |
+| [`DESIGN.md`](DESIGN.md) | Hệ thống thiết kế: token, typography, quy tắc component |
+| [`NGHIEP-VU.md`](NGHIEP-VU.md) | Quy tắc nghiệp vụ `Khoa → Ngành → Lớp` |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Mô hình nhánh, commit, quy trình PR và review |
+| [`AGENTS.md`](AGENTS.md) | Quy tắc an toàn bắt buộc cho AI Agent |
+| `coding_plan/` | Kế hoạch triển khai, hướng dẫn UAT, kịch bản demo |
 
 ---
 
-## Ownership
+## Bản quyền & dữ liệu
 
-Internal academic project of the IUH Faculty of Information Technology. All displayed people, scores, dates and records are illustrative demo data — not verified institutional facts.
+Dự án học thuật nội bộ của Khoa Công nghệ thông tin — Trường Đại học Công nghiệp TP.HCM. Toàn bộ họ tên, điểm số, ngày tháng và hồ sơ hiển thị trong ứng dụng là **dữ liệu minh hoạ**, không phải thông tin thực tế của nhà trường.
