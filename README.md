@@ -201,11 +201,11 @@ pnpm build        # → dist/ (multi-page, base "./")
 pnpm preview      # Serve the production build locally
 ```
 
-`.github/workflows/deploy-pages.yml` builds with pnpm and deploys `dist/` to GitHub Pages on every push to `main` (and via manual dispatch).
+`.github/workflows/deploy-pages.yml` builds with pnpm and deploys `dist/` to GitHub Pages on every push to `main` (and via manual dispatch) using the Pages `workflow` build type.
 
-> The repository is **private**. GitHub Pages on the Free plan requires a public repository or a paid plan — until then the workflow will fail at the deploy step (build steps still pass). Either make the repo public for demos or switch deployment to an internal host.
-
-Static hosting notes: `vite.config.js` uses `base: "./"`, so the build works from any sub-path without extra configuration.
+- **Live site:** https://nghoangtuananhdev.github.io/iuh-talent-admissions-portal/
+- Static hosting notes: `vite.config.js` uses `base: "./"`, so the build works from any sub-path without extra configuration.
+- All demo data stays in the visitor's `localStorage`; the deployed site is a pure static bundle.
 
 ---
 
