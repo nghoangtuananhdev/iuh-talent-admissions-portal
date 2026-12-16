@@ -42,9 +42,9 @@ src/components/      ui/, layout/, data/, domain-ui/ dùng chung.
 - Kiểm tra ở 1440, 1024 và 390px: không cuộn ngang toàn trang.
 
 ### 1.5 Tài liệu nghiệp vụ gốc (nền vẫn giữ nguyên)
-- `coding_plan/KSTN-PROTOTYPE-IMPLEMENTATION-PLAN.md` — kế hoạch gốc, có các mã quyết định D-xx, BR-xx.
-- `coding_plan/DECISIONS-ADDENDUM.md` — quyết định bổ sung A-01…A-15. **Các quyết định mới của tài liệu này ghi tiếp từ A-16.**
-- `NGHIEP-VU.md`, `DESIGN.md`, `coding_plan/UAT-TEST-GUIDE.md`, `coding_plan/Huong-Dan-Demo.md`.
+- `docs/planning/coding-plan/KSTN-PROTOTYPE-IMPLEMENTATION-PLAN.md` — kế hoạch gốc, có các mã quyết định D-xx, BR-xx.
+- `docs/planning/coding-plan/DECISIONS-ADDENDUM.md` — quyết định bổ sung A-01…A-15. **Các quyết định mới của tài liệu này ghi tiếp từ A-16.**
+- `NGHIEP-VU.md`, `DESIGN.md`, `docs/planning/coding-plan/UAT-TEST-GUIDE.md`, `docs/planning/coding-plan/Huong-Dan-Demo.md`.
 
 **Nguyên tắc:** chỉ thay đổi những gì nêu ở mục 4–5. Mọi nghiệp vụ khác (chốt danh sách, phê duyệt ba cấp CNN → BLĐ khoa → PĐT, xếp hạng, công bố, tiêu chí, phân quyền) giữ nguyên.
 
@@ -116,7 +116,7 @@ Tái hiện bằng GV001 → hồ sơ `seed_app_6` (SV 21094518, ĐXT `DXT-2026-
 
 ---
 
-## 4. Quyết định thiết kế (ghi vào `coding_plan/DECISIONS-ADDENDUM.md`)
+## 4. Quyết định thiết kế (ghi vào `docs/planning/coding-plan/DECISIONS-ADDENDUM.md`)
 
 **A-16 — Xét duyệt tách khỏi trạng thái ĐXT.** Giữ nguyên 6 trạng thái ĐXT. Ý nghĩa mới: `open` = đang tiếp nhận (GV đã được duyệt); `review` = đã đóng tiếp nhận, còn xét duyệt. GVPT/CNN được xác minh và ra quyết định khi ĐXT ở `open` **hoặc** `review`. `reviewStart`/`reviewEnd` là **khung dự kiến để hiển thị**, không chặn thao tác.
 
@@ -364,7 +364,7 @@ File: `src/features/student-portal/StudentPortal.jsx`.
 19. Seed hiện có vài hồ sơ **lệch ngành/khóa** (ví dụ 26900004–06 ngành HTTT có hồ sơ `pending` ở `DXT-2026-01` của lớp KTPM-K22; 22073210 có hồ sơ ở cả lớp K20 và K21). Xử lý:
     - Với ĐXT đang `open`/`upcoming`: thay các hồ sơ lệch bằng hồ sơ của sinh viên đúng ngành + khóa. Thêm 3 sinh viên mới ngành KTPM khóa K22 (ví dụ 26900013–26900015) để giữ ba hồ sơ `pending` của `DXT-2026-01`.
     - Với ĐXT đã qua tiếp nhận (`review`, `approving`, `published`): **giữ nguyên** dữ liệu (đang phục vụ các test về BR-08, đồng hạng, luồng B). Ghi rõ trong A-23 rằng đây là dữ liệu lịch sử trước khi áp luật lớp phù hợp.
-20. Sau khi sửa seed, cập nhật các con số/khẳng định bị lệch trong `src/mock/seed.test.js`, `src/mock/uat.test.js`, `src/mock/services/*.test.js`, `coding_plan/UAT-TEST-GUIDE.md`, `coding_plan/Huong-Dan-Demo.md`.
+20. Sau khi sửa seed, cập nhật các con số/khẳng định bị lệch trong `src/mock/seed.test.js`, `src/mock/uat.test.js`, `src/mock/services/*.test.js`, `docs/planning/coding-plan/UAT-TEST-GUIDE.md`, `docs/planning/coding-plan/Huong-Dan-Demo.md`.
 
 #### 5F. Test
 - `parseStudentTable`: CSV dấu phẩy, dấu chấm phẩy, TSV dán từ Excel, có BOM, ô có dấu nháy chứa dấu phẩy, tiêu đề có dấu tiếng Việt.
@@ -384,10 +384,10 @@ File: `src/features/student-portal/StudentPortal.jsx`.
 1. Chạy trình duyệt ở 1440, 1024, 390px cho các màn đã sửa: Duyệt hồ sơ (danh sách + chi tiết), ĐXT (chi tiết + form sửa), Hồ sơ của tôi (wizard, trang chỉ đọc, màn nộp thành công), Tổng quan sinh viên, Danh sách sinh viên (bảng + modal nhập), Đăng ký. Kiểm: không cuộn ngang, không lỗi console, focus trap trong modal, nút nổi "Bảng điều khiển demo" không che nút hành động.
 2. Rà `grep -rnE "#[0-9a-fA-F]{3,6}\b|text-\[[0-9.]+px\]" src --include=*.jsx` ⇒ không có kết quả mới.
 3. Cập nhật tài liệu:
-   - `coding_plan/DECISIONS-ADDENDUM.md`: thêm A-16 … A-24 (nội dung mục 4, kèm lý do "theo nhận xét giảng viên sau báo cáo lần 1, 11/11/2026").
+   - `docs/planning/coding-plan/DECISIONS-ADDENDUM.md`: thêm A-16 … A-24 (nội dung mục 4, kèm lý do "theo nhận xét giảng viên sau báo cáo lần 1, 11/11/2026").
    - `DESIGN.md` mục 3: sửa điểm 2 (đăng ký từ danh sách CNN nhập), 4 (màn nộp thành công, trang chỉ đọc), 5 (tick không hợp lệ không cần lý do; hạn bổ sung không gắn `reviewEnd`; duyệt được khi `open`), 7 (hai giai đoạn chồng lấn, GVPT sửa mốc), 8 (trang Danh sách sinh viên).
-   - `coding_plan/UAT-TEST-GUIDE.md` và `coding_plan/Huong-Dan-Demo.md`: sửa các bước bị ảnh hưởng, thêm mục "Kịch bản sau báo cáo lần 1" gồm bốn kịch bản nghiệm thu của WP1, WP2+WP3, WP4, WP5.
-4. Viết `coding_plan/progress/FIX-HAU-BAO-CAO-LAN-1-report.md`: việc đã làm theo từng WP, test thêm/sửa, số test đạt, điểm lệch so với kế hoạch và lý do, việc còn mở.
+   - `docs/planning/coding-plan/UAT-TEST-GUIDE.md` và `docs/planning/coding-plan/Huong-Dan-Demo.md`: sửa các bước bị ảnh hưởng, thêm mục "Kịch bản sau báo cáo lần 1" gồm bốn kịch bản nghiệm thu của WP1, WP2+WP3, WP4, WP5.
+4. Viết `docs/planning/coding-plan/progress/FIX-HAU-BAO-CAO-LAN-1-report.md`: việc đã làm theo từng WP, test thêm/sửa, số test đạt, điểm lệch so với kế hoạch và lý do, việc còn mở.
 
 ---
 

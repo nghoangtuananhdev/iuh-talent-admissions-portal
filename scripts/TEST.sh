@@ -2,7 +2,7 @@
 # Chạy toàn bộ kiểm tra prototype, không cần pnpm và không thay đổi dist/.
 set -Eeuo pipefail
 
-project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 cd -- "$project_dir"
 
 if ! command -v node >/dev/null 2>&1; then
@@ -48,10 +48,10 @@ printf '\n[1/4] Chạy test nghiệp vụ và mock backend…\n'
 node --test "${test_files[@]}"
 
 printf '\n[2/4] Kiểm tra render trang chủ…\n'
-node coding_plan/verify-render.mjs
+node docs/planning/coding-plan/verify-render.mjs
 
 printf '\n[3/4] Kiểm tra render các route và vai trò…\n'
-node coding_plan/verify-routes.mjs
+node docs/planning/coding-plan/verify-routes.mjs
 
 printf '\n[4/4] Build production cho 7 trang HTML…\n'
 build_dir="$(mktemp -d "${TMPDIR:-/tmp}/kstn-test-build.XXXXXX")"

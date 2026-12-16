@@ -30,7 +30,7 @@
 - Không thay token, tài liệu nguồn hoặc file UI hiện hữu.
 
 ## Quyết định phát sinh
-- A-01…A-05 trong coding_plan/DECISIONS-ADDENDUM.md.
+- A-01…A-05 trong docs/planning/coding-plan/DECISIONS-ADDENDUM.md.
 
 ## Rủi ro / việc còn lại
 - P2 trở đi chưa nghiệm thu. Tầng domain chưa được nối vào UI cũ; hành vi ứng dụng hiện tại chưa đổi.

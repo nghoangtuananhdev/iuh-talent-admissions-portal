@@ -427,7 +427,7 @@ src/
 
 ## 3. Các nghiệp vụ và tương tác của prototype v3
 
-Nguồn nghiệp vụ là `coding_plan/KSTN-PROTOTYPE-IMPLEMENTATION-PLAN.md` và các quyết định đã chốt trong Master Plan. Giữ token và chữ ký thị giác ở mục 1; nội dung nghiệp vụ đã chuyển sang mô hình v3.
+Nguồn nghiệp vụ là `docs/planning/coding-plan/KSTN-PROTOTYPE-IMPLEMENTATION-PLAN.md` và các quyết định đã chốt trong Master Plan. Giữ token và chữ ký thị giác ở mục 1; nội dung nghiệp vụ đã chuyển sang mô hình v3.
 
 1. **Trang công khai (A-25):** chỉ trang chủ giới thiệu chương trình, quy trình sáu bước và lối Đăng ký/Đăng nhập. Không liệt kê ĐXT, không có chi tiết ĐXT, kết quả hay tra cứu OTP công khai; service `public.*` và OTP `LOOKUP` đã bỏ. Sinh viên đăng ký xong mới thấy đợt của lớp cùng ngành và khóa; kết quả xem trong “Hồ sơ của tôi” và email, điểm chính thức chỉ hiện khi ĐXT đã công bố.
 2. **Xác thực:** đăng ký ba bước email IUH → OTP → tài khoản, chỉ sinh viên có trong danh sách do CNN nhập mới đăng ký được, dữ liệu cá nhân (ngành, khóa) khóa từ danh sách đó; đăng nhập MSSV/mã GV/email; khóa tạm sau 5 lần sai. Tài khoản có mustChangePassword bị chặn cho tới khi đổi MK. Một phiên dùng một vai trò có phạm vi thật.

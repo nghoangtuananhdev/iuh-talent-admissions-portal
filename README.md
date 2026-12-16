@@ -80,14 +80,14 @@ Dự án mô phỏng đúng cấu trúc học vụ thực tế `Khoa → Ngành 
 ├── giang-vien-phu-trach.html       # Workspace giảng viên
 ├── sinh-vien.html                  # Workspace sinh viên
 ├── vite.config.js                  # Cấu hình build đa trang + dev server
-├── run.sh / RUN.bat                # Script khởi chạy local (bash / Windows)
-├── TEST.sh / TESTING.bat           # Script kiểm tra toàn bộ
+├── scripts/                        # Script khởi chạy & kiểm tra (bash / Windows)
+│   ├── run.sh / RUN.bat            # Khởi chạy dev server ở local
+│   └── TEST.sh / TESTING.bat       # Chạy toàn bộ kiểm tra
 ├── src/
 │   ├── main.jsx                    # Khởi tạo React, đọc vai trò từ <body data-role>
 │   ├── App.jsx                     # Ghép provider + router
 │   ├── app/                        # Router, bảng route, menu, AuthGate, khung workspace
 │   ├── components/                 # UI dùng chung: layout, primitive (Button, Panel…), bảng
-│   ├── data/                       # Metadata trang, định nghĩa trạng thái
 │   ├── domain/                     # Logic nghiệp vụ thuần + unit test
 │   │   ├── application-machine.js  # Máy trạng thái hồ sơ
 │   │   ├── round-machine.js        # Vòng đời đợt xét tuyển
@@ -105,10 +105,10 @@ Dự án mô phỏng đúng cấu trúc học vụ thực tế `Khoa → Ngành 
 │   ├── styles.css                  # Tailwind layers + design token
 │   └── dev/Gallery.jsx             # Gallery component (?gallery, chỉ ở dev)
 ├── assets/                         # Nhận diện IUH, font, hình ảnh
-├── coding_plan/                    # Kế hoạch triển khai, hướng dẫn UAT, kịch bản demo
-├── PRODUCT.md                      # Brief sản phẩm: người dùng, mục tiêu, ràng buộc
-├── DESIGN.md                       # Hệ thống thiết kế & design token
-├── NGHIEP-VU.md                    # Quy tắc nghiệp vụ (tiếng Việt)
+├── docs/
+│   ├── README.md                   # Mục lục tài liệu dự án
+│   ├── reference/                  # Tài liệu chuẩn: sản phẩm, thiết kế, nghiệp vụ
+│   └── planning/                   # Kế hoạch triển khai, UAT, báo cáo (lưu lịch sử)
 └── .github/
     ├── pull_request_template.md
     └── workflows/deploy-pages.yml
@@ -150,7 +150,7 @@ Biến tuỳ chọn cho script khởi chạy:
 
 | Biến | Mặc định | Ý nghĩa |
 |---|---|---|
-| `KSTN_PORT` | `5173` | Cổng dùng bởi `run.sh` / `RUN.bat` |
+| `KSTN_PORT` | `5173` | Cổng dùng bởi `scripts/run.sh` / `scripts/RUN.bat` |
 
 Khi bổ sung backend thật, tạo `.env.local` (đã được git-ignore) và ghi lại đầy đủ mọi biến mới tại đây. Tuyệt đối không commit `.env`, `.env.*`, key hoặc token.
 
@@ -165,9 +165,9 @@ pnpm dev          # Vite dev server → http://127.0.0.1:5173/
 Hoặc dùng script khởi chạy (tự kiểm tra Node.js và cổng trước khi chạy Vite):
 
 ```bash
-bash run.sh               # Linux / macOS
-RUN.bat                   # Windows (nháy đúp)
-KSTN_PORT=5174 bash run.sh
+bash scripts/run.sh               # Linux / macOS
+scripts/RUN.bat                   # Windows (nháy đúp)
+KSTN_PORT=5174 bash scripts/run.sh
 ```
 
 ### Các entry point
@@ -205,13 +205,13 @@ Dữ liệu lưu trong `localStorage` với khoá `iuh_talent_v3_db`. Muốn res
 ## Kiểm thử & xác minh
 
 ```bash
-pnpm test         # Unit test (node --test src/**/*.test.js)
-pnpm verify       # Test + build production
-bash TEST.sh      # Kiểm tra toàn bộ (test, xác minh route/render, build tách biệt)
-TESTING.bat       # Bản tương đương cho Windows
+pnpm test                    # Unit test (node --test src/**/*.test.js)
+pnpm verify                  # Test + build production
+bash scripts/TEST.sh         # Kiểm tra toàn bộ (test, xác minh route/render, build tách biệt)
+scripts/TESTING.bat          # Bản tương đương cho Windows
 ```
 
-`TEST.sh` không đụng vào `dist/`; nó build vào thư mục tạm.
+`scripts/TEST.sh` không đụng vào `dist/`; nó build vào thư mục tạm.
 
 ---
 
@@ -261,12 +261,13 @@ Quy định đầy đủ: [`CONTRIBUTING.md`](CONTRIBUTING.md). Quy tắc cho AI
 
 | File | Nội dung |
 |---|---|
-| [`PRODUCT.md`](PRODUCT.md) | Brief sản phẩm: người dùng, mục tiêu, năng lực, ràng buộc |
-| [`DESIGN.md`](DESIGN.md) | Hệ thống thiết kế: token, typography, quy tắc component |
-| [`NGHIEP-VU.md`](NGHIEP-VU.md) | Quy tắc nghiệp vụ `Khoa → Ngành → Lớp` |
+| [`docs/README.md`](docs/README.md) | Mục lục toàn bộ tài liệu dự án |
+| [`docs/reference/PRODUCT.md`](docs/reference/PRODUCT.md) | Brief sản phẩm: người dùng, mục tiêu, năng lực, ràng buộc |
+| [`docs/reference/DESIGN.md`](docs/reference/DESIGN.md) | Hệ thống thiết kế: token, typography, quy tắc component |
+| [`docs/reference/NGHIEP-VU.md`](docs/reference/NGHIEP-VU.md) | Quy tắc nghiệp vụ `Khoa → Ngành → Lớp` |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Mô hình nhánh, commit, quy trình PR và review |
 | [`AGENTS.md`](AGENTS.md) | Quy tắc an toàn bắt buộc cho AI Agent |
-| `coding_plan/` | Kế hoạch triển khai, hướng dẫn UAT, kịch bản demo |
+| [`docs/planning/`](docs/planning/) | Kế hoạch triển khai, hướng dẫn UAT, kịch bản demo, báo cáo (lưu lịch sử) |
 
 ---
 

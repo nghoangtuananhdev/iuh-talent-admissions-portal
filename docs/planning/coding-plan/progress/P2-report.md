@@ -47,7 +47,7 @@
 | Mở bảng Demo và thao tác trên trình duyệt | CHƯA XÁC MINH |
 
 ## Quyết định phát sinh
-- A-07…A-09 trong coding_plan/DECISIONS-ADDENDUM.md.
+- A-07…A-09 trong docs/planning/coding-plan/DECISIONS-ADDENDUM.md.
 
 ## Rủi ro / việc còn lại
 - Công cụ CUA trả `The browser access host is unavailable` khi lấy inventory và khi thử mở http://127.0.0.1:5173/. Chưa thể quan sát giao diện hoặc thao tác trực tiếp.

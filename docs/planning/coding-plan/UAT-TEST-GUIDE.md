@@ -12,12 +12,12 @@
 
 ```bash
 cd web-kstn-iuh
-bash run.sh                 # mở http://127.0.0.1:5173/
-# Nếu cổng bận: KSTN_PORT=5174 bash run.sh
-# Kiểm tra tự động (tùy chọn, ~10 giây): bash TEST.sh  → phải thấy "TẤT CẢ KIỂM TRA ĐÃ ĐẠT"
+bash scripts/run.sh                 # mở http://127.0.0.1:5173/
+# Nếu cổng bận: KSTN_PORT=5174 bash scripts/run.sh
+# Kiểm tra tự động (tùy chọn, ~10 giây): bash scripts/TEST.sh  → phải thấy "TẤT CẢ KIỂM TRA ĐÃ ĐẠT"
 ```
 
-Trên Windows dùng `RUN.bat`. Nên test bằng Chrome/Edge/Brave ở cửa sổ rộng ≥ 1280px, mở sẵn DevTools → Console để theo dõi lỗi.
+Trên Windows dùng `scripts/RUN.bat`. Nên test bằng Chrome/Edge/Brave ở cửa sổ rộng ≥ 1280px, mở sẵn DevTools → Console để theo dõi lỗi.
 
 ### 0.2 Bảng điều khiển demo (dùng suốt buổi test)
 
@@ -36,7 +36,7 @@ Nút **“Bảng điều khiển demo”** nằm ở góc trái dưới mọi tr
 - **Đăng nhập nhanh `X`** = Demo → Đăng nhập nhanh → tìm `X` → Đăng nhập.
 - Đồng hồ sau khi reset: **09:00 ngày 09/11/2026**. Tua ngược đồng hồ không hoàn tác việc đã xảy ra — muốn quay lại phải reset.
 - Mật khẩu mọi tài khoản mẫu: `demo1234`.
-- Ô ☐ để bạn đánh dấu Đạt/Không đạt. Ghi kết quả vào `coding_plan/progress/UAT-results.md` (cột “Kiểm UI thủ công”).
+- Ô ☐ để bạn đánh dấu Đạt/Không đạt. Ghi kết quả vào `docs/planning/coding-plan/progress/UAT-results.md` (cột “Kiểm UI thủ công”).
 - Chuẩn bị sẵn: 1 tệp PDF nhỏ, 1 ảnh PNG/JPG, 1 tệp `.docx`, 1 tệp PDF > 10 MB, 1 tệp PDF khoảng 3 MB.
 
 ### 0.4 Tài khoản và dữ liệu mẫu cần nhớ

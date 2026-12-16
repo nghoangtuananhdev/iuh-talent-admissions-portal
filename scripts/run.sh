@@ -2,7 +2,7 @@
 # Khởi động giao diện phát triển bằng Node.js, không cần pnpm.
 set -Eeuo pipefail
 
-project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 cd -- "$project_dir"
 
 if ! command -v node >/dev/null 2>&1; then
