@@ -1,0 +1,7 @@
+# Quyền sở hữu mã nguồn mặc định cho nhóm 2 dev.
+# Khi mở PR, GitHub tự yêu cầu review từ người còn lại (tác giả không thể tự approve).
+* @nghoangtuananhdev @minggquyt
+
+# Có thể tách owner theo khu vực về sau khi cần, ví dụ:
+# /src/features/catalog/ @nghoangtuananhdev
+# /src/features/reviews/ @minggquyt
